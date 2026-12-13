@@ -94,8 +94,8 @@ function renderNodes(){ $('#nodeList').innerHTML=nodes.map(n=>'<button class="no
 function syncShareUrl(){const u=new URL(location.href);u.searchParams.set('node',selectedNode.id);u.searchParams.set('fuel',selectedFuel);history.replaceState(null,'',u.pathname+u.search+u.hash)}
 function selectNode(id){selectedNode=nodes.find(n=>n.id===id)||nodes[0];renderNodes();$('#nodeDetail').innerHTML='<strong>'+selectedNode.name+'</strong>'+selectedNode.detail;syncShareUrl()}
 renderNodes();selectNode(selectedNode.id);
-$('#fuelSwitch button').forEach(x=>x.classList.toggle('active',x.dataset.fuel===selectedFuel));
-$('#fuelSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b)return;selectedFuel=b.dataset.fuel;$('#fuelSwitch button').forEach(x=>x.classList.toggle('active',x===b));syncShareUrl();toast('Обрано паливо: '+selectedFuel)});
+$$('#fuelSwitch button').forEach(x=>x.classList.toggle('active',x.dataset.fuel===selectedFuel));
+$('#fuelSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-fuel]');if(!b)return;selectedFuel=b.dataset.fuel;$$('#fuelSwitch button').forEach(x=>x.classList.toggle('active',x===b));syncShareUrl();toast('Обрано паливо: '+selectedFuel)});
 $('#addNode').addEventListener('click',()=>{chosen.add(selectedNode.name+' ('+selectedFuel+')');toast('Додано до запиту: '+selectedNode.name)});
 function launch3d(){const stage=$('#factoryStage');if(stage.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.className='factory-frame';frame.title='Інтерактивна 3D-модель зернового комплексу Perry';frame.loading='lazy';frame.allow='fullscreen; xr-spatial-tracking';frame.src='https://alexrud1993.github.io/perry-interactive-3d/';stage.appendChild(frame);$('#stagePlaceholder').style.display='none';$('#stageStatus').textContent='Інтерактивна 3D-модель завантажена. Якщо модель не відображається, відкрийте її окремо.';toast('Запускаємо інтерактивну 3D-модель');}
 $('#launch3d').addEventListener('click',launch3d);$('#reload3d').addEventListener('click',()=>{const f=$('#factoryStage iframe');if(f)f.src=f.src;else launch3d()});
